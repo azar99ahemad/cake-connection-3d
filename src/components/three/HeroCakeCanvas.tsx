@@ -643,6 +643,32 @@ function FloatingPastries({
   );
 }
 
+function CameraViewOffset({ isMobile }: { isMobile: boolean }) {
+  const { camera, size } = useThree();
+
+  useEffect(() => {
+    if (isMobile) {
+      camera.clearViewOffset();
+    } else {
+      camera.setViewOffset(
+        size.width,
+        size.height,
+        -size.width * 0.23,
+        0,
+        size.width,
+        size.height
+      );
+    }
+    camera.updateProjectionMatrix();
+    return () => {
+      camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+    };
+  }, [camera, size.width, size.height, isMobile]);
+
+  return null;
+}
+
 function ScrollCameraRig({ triggerId }: { triggerId: string }) {
   const { camera } = useThree();
 
@@ -728,10 +754,11 @@ export default function HeroCakeCanvas({
       <Canvas
         shadows
         dpr={[1, 1.5]}
-        camera={{ position: [0, 1.0, 5.8], fov: 40 }}
+        camera={{ position: [0, 1.0, 5.6], fov: 40 }}
         gl={{ antialias: true, powerPreference: "high-performance", alpha: true }}
         className="w-full h-full cursor-grab active:cursor-grabbing"
       >
+        <CameraViewOffset isMobile={isMobile} />
         <ambientLight intensity={0.68} color="#fff6ec" />
         <directionalLight
           position={[4, 6.5, 4]}
@@ -757,7 +784,7 @@ export default function HeroCakeCanvas({
           enableDamping
           dampingFactor={0.06}
           rotateSpeed={0.75}
-          target={[isMobile ? 0 : 1.55, -0.1, 0]}
+          target={[0, -0.1, 0]}
           minPolarAngle={Math.PI / 4}
           maxPolarAngle={Math.PI / 2.05}
         />
@@ -767,18 +794,18 @@ export default function HeroCakeCanvas({
           theme={theme}
           litCandles={litCandles}
           onToggleCandle={handleToggleCandle}
-          offsetX={isMobile ? 0 : 1.55}
+          offsetX={0}
         />
         <FloatingPastries
           reducedMotion={reducedMotion}
           isMobile={isMobile}
           theme={theme}
-          offsetX={isMobile ? 0 : 1.3}
+          offsetX={0}
         />
         <ScrollCameraRig triggerId={triggerId} />
 
         <ContactShadows
-          position={[isMobile ? 0 : 1.55, -1.52, 0]}
+          position={[0, -1.52, 0]}
           opacity={0.35}
           scale={8.5}
           blur={2.4}
