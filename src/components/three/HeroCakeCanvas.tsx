@@ -384,6 +384,7 @@ function LuxuryCake({
     <group
       ref={groupRef}
       position={[offsetX, -0.25, 0]}
+      scale={1 + bounce * 0.06}
       onClick={() => setBounce(1)}
     >
       {/* Porcelain & Brushed Gold Pedestal */}
@@ -678,8 +679,8 @@ function ScrollCameraRig({ triggerId }: { triggerId: string }) {
 
     const ctx = gsap.context(() => {
       gsap.to(camera.position, {
-        z: 6.5,
-        y: 1.95,
+        z: 8.2,
+        y: 2.1,
         x: 0.4,
         ease: "none",
         scrollTrigger: {
@@ -754,7 +755,7 @@ export default function HeroCakeCanvas({
       <Canvas
         shadows
         dpr={[1, 1.5]}
-        camera={{ position: [0, 1.0, 5.6], fov: 40 }}
+        camera={{ position: [0, 1.15, 7.2], fov: 38 }}
         gl={{ antialias: true, powerPreference: "high-performance", alpha: true }}
         className="w-full h-full cursor-grab active:cursor-grabbing"
       >
@@ -789,19 +790,21 @@ export default function HeroCakeCanvas({
           maxPolarAngle={Math.PI / 2.05}
         />
 
-        <LuxuryCake
-          reducedMotion={reducedMotion}
-          theme={theme}
-          litCandles={litCandles}
-          onToggleCandle={handleToggleCandle}
-          offsetX={0}
-        />
-        <FloatingPastries
-          reducedMotion={reducedMotion}
-          isMobile={isMobile}
-          theme={theme}
-          offsetX={0}
-        />
+        <group scale={0.8}>
+          <LuxuryCake
+            reducedMotion={reducedMotion}
+            theme={theme}
+            litCandles={litCandles}
+            onToggleCandle={handleToggleCandle}
+            offsetX={0}
+          />
+          <FloatingPastries
+            reducedMotion={reducedMotion}
+            isMobile={isMobile}
+            theme={theme}
+            offsetX={0}
+          />
+        </group>
         <ScrollCameraRig triggerId={triggerId} />
 
         <ContactShadows
