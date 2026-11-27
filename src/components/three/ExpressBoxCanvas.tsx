@@ -171,7 +171,7 @@ export default function ExpressBoxCanvas() {
       <Canvas
         shadows
         dpr={[1, 1.5]}
-        camera={{ position: [0, 1.25, 4.6], fov: 38 }}
+        camera={{ position: [0, 1.35, 5.2], fov: 38 }}
         gl={{ antialias: true, alpha: true }}
         className="w-full h-full"
       >

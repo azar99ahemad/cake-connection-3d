@@ -40,9 +40,14 @@ export default function HeroSection() {
         <div className="absolute bottom-[-10%] left-[5%] w-[460px] h-[460px] rounded-full bg-peach/45 blur-[110px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-12 gap-8 items-center">
+      {/* Full-bleed borderless 3D Canvas across the entire hero */}
+      <div className="hidden lg:block absolute inset-0 z-10">
+        <HeroCakeCanvas triggerId="hero-section" theme={cakeTheme} />
+      </div>
+
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-12 gap-8 items-center pointer-events-none">
         {/* Left Editorial Copy */}
-        <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+        <div className="lg:col-span-6 space-y-6 text-center lg:text-left pointer-events-auto">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -115,10 +120,12 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right 3D Interactive Cake */}
-        <div className="lg:col-span-6 relative h-[440px] sm:h-[540px] lg:h-[640px] w-full">
-          <HeroCakeCanvas triggerId="hero-section" theme={cakeTheme} />
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 w-max max-w-full">
+        {/* Mobile 3D Cake + Controls */}
+        <div className="lg:col-span-6 relative h-[380px] sm:h-[460px] lg:h-[620px] w-full pointer-events-none">
+          <div className="lg:hidden w-full h-full pointer-events-auto">
+            <HeroCakeCanvas triggerId="hero-section" theme={cakeTheme} />
+          </div>
+          <div className="pointer-events-auto absolute bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 w-max max-w-full">
             <p className="pointer-events-none text-[11px] text-cocoa/75 tracking-wide bg-vanilla/75 backdrop-blur-md px-3 py-1 rounded-full">
               Drag to spin 360° · Hover pastries · Click candles to make a wish
             </p>

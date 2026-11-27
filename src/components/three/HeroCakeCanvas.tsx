@@ -324,11 +324,13 @@ function LuxuryCake({
   theme,
   litCandles,
   onToggleCandle,
+  offsetX = 0,
 }: {
   reducedMotion: boolean;
   theme: CakeTheme;
   litCandles: boolean[];
   onToggleCandle: (idx: number) => void;
+  offsetX?: number;
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const { pointer } = useThree();
@@ -381,7 +383,7 @@ function LuxuryCake({
   return (
     <group
       ref={groupRef}
-      position={[0, -0.3, 0]}
+      position={[offsetX, -0.25, 0]}
       onClick={() => setBounce(1)}
     >
       {/* Porcelain & Brushed Gold Pedestal */}
@@ -565,16 +567,18 @@ function FloatingPastries({
   reducedMotion,
   isMobile,
   theme,
+  offsetX = 0,
 }: {
   reducedMotion: boolean;
   isMobile: boolean;
   theme: CakeTheme;
+  offsetX?: number;
 }) {
   if (reducedMotion) return null;
   const palette = CAKE_PALETTES[theme];
 
   return (
-    <group>
+    <group position={[offsetX, 0, 0]}>
       <InteractivePastryWrapper depth={0.35}>
         <Float speed={1.5} rotationIntensity={0.65} floatIntensity={0.85}>
           <FrenchMacaron
@@ -724,7 +728,7 @@ export default function HeroCakeCanvas({
       <Canvas
         shadows
         dpr={[1, 1.5]}
-        camera={{ position: [0, 1.05, 5.25], fov: 40 }}
+        camera={{ position: [0, 1.0, 5.8], fov: 40 }}
         gl={{ antialias: true, powerPreference: "high-performance", alpha: true }}
         className="w-full h-full cursor-grab active:cursor-grabbing"
       >
@@ -753,6 +757,7 @@ export default function HeroCakeCanvas({
           enableDamping
           dampingFactor={0.06}
           rotateSpeed={0.75}
+          target={[isMobile ? 0 : 1.55, -0.1, 0]}
           minPolarAngle={Math.PI / 4}
           maxPolarAngle={Math.PI / 2.05}
         />
@@ -762,18 +767,20 @@ export default function HeroCakeCanvas({
           theme={theme}
           litCandles={litCandles}
           onToggleCandle={handleToggleCandle}
+          offsetX={isMobile ? 0 : 1.55}
         />
         <FloatingPastries
           reducedMotion={reducedMotion}
           isMobile={isMobile}
           theme={theme}
+          offsetX={isMobile ? 0 : 1.3}
         />
         <ScrollCameraRig triggerId={triggerId} />
 
         <ContactShadows
-          position={[0, -1.56, 0]}
-          opacity={0.38}
-          scale={7.8}
+          position={[isMobile ? 0 : 1.55, -1.52, 0]}
+          opacity={0.35}
+          scale={8.5}
           blur={2.4}
           far={4}
           color="#2c1810"
